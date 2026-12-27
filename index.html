@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>Taskly — To-do list</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Taskly home"><span class="brand-mark">✓</span> taskly</a>
+      <p class="today" id="today"></p>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL SPACE</p>
+        <h1>Make today <span>count.</span></h1>
+        <p class="subtitle">A little progress each day adds up.</p>
+      </div>
+      <div class="progress-box" aria-live="polite">
+        <span class="progress-number" id="progressNumber">0%</span>
+        <span class="progress-label">completed</span>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Task summary">
+      <article class="stat-card"><span class="stat-icon all-icon">▤</span><div><span class="stat-label">All tasks</span><strong id="totalCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon pending-icon">◷</span><div><span class="stat-label">Remaining</span><strong id="pendingCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon done-icon">✓</span><div><span class="stat-label">Completed</span><strong id="completedCount">0</strong></div></article>
+    </section>
+
+    <section class="composer" aria-label="Add a task">
+      <form id="taskForm">
+        <label class="sr-only" for="taskTitle">What needs to get done!</label>
+        <input id="taskTitle" name="title" type="text" maxlength="120" placeholder="What needs to get done?" autocomplete="off" required>
+        <div class="form-options">
+          <label class="field-label" for="priority">Priority</label>
+          <select id="priority" name="priority" aria-label="Task priority">
+            <option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option>
+          </select>
+          <label class="field-label due-label" for="dueDate">Due</label>
+          <input id="dueDate" name="dueDate" type="date" aria-label="Due date">
+          <button class="add-button" type="submit"><span aria-hidden="true">＋</span> Add task</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="tasks-section">
+      <div class="list-heading">
+        <div>
+          <h2>Your tasks</h2>
+          <p id="listSummary">A clear list makes a clear mind.</p>
+        </div>
+        <label class="search-wrap">
+          <span aria-hidden="true">⌕</span><span class="sr-only">Search tasks</span>
+          <input id="searchInput" type="search" placeholder="Search tasks…" autocomplete="off">
+        </label>
+      </div>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button class="filter-button active" data-filter="all" type="button">All <span id="allTabCount">0</span></button>
+          <button class="filter-button" data-filter="pending" type="button">Pending</button>
+          <button class="filter-button" data-filter="completed" type="button">Completed</button>
+        </div>
+        <button class="clear-button" id="clearCompleted" type="button">Clear completed</button>
+      </div>
+      <div id="taskList" class="task-list" aria-live="polite"></div>
+    </section>
+    <footer>Small steps. Great things. <span>✦</span></footer>
+  </main>
+
+  <dialog id="editDialog" class="edit-dialog">
+    <form id="editForm" method="dialog">
+      <div class="dialog-heading"><h2>Edit task</h2><button type="button" class="icon-button" id="closeDialog" aria-label="Close">×</button></div>
+      <label for="editTitle">Task</label><input id="editTitle" maxlength="120" required>
+      <div class="dialog-row"><div><label for="editPriority">Priority</label><select id="editPriority"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div><div><label for="editDueDate">Due date</label><input id="editDueDate" type="date"></div></div>
+      <div class="dialog-actions"><button type="button" class="cancel-button" id="cancelEdit">Cancel</button><button type="submit" class="add-button">Save changes</button></div>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
